@@ -1,0 +1,32 @@
+
+:root{
+    --bs-body-bg: #0e1014;
+    --bs-body-color: #e6e8ec;
+    --bs-body-font-family: Inter, sans-serif;
+    --bs-secondary-color: #9aa1ad;
+    --bs-tertiary-bg: #161920;
+    --bs-tertiary-bg-rgb: 22, 25, 32;
+    --bs-border-color: #262a33;
+    --bs-primary: #7c8cff;
+    --bs-primary-rgb: 124, 140, 255;
+    --bs-link-color-rgb: 169, 180, 255;
+    --bs-link-hover-color-rgb: 201, 208, 255;
+}
+
+
+h1, h2, h3, h4, h5, h6, .font-titulo {
+    font-family: 'Space Grotesk', sans-serif;
+}
+
+
+.btn-primary {
+    --bs-btn-color: #0e1014;
+    --bs-btn-bg: #7c8cff;
+    --bs-btn-border-color: #7c8cff;
+    --bs-btn-hover-color: #0e1014;
+    --bs-btn-hover-bg: #93a0ff;
+    --bs-btn-hover-border-color: #93a0ff;
+    --bs-btn-active-color: #0e1014;
+    --bs-btn-active-bg: #93a0ff;
+    --bs-btn-active-border-color: #93a0ff;
+}
