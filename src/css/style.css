@@ -11,6 +11,8 @@
     --bs-primary-rgb: 124, 140, 255;
     --bs-link-color-rgb: 169, 180, 255;
     --bs-link-hover-color-rgb: 201, 208, 255;
+    --bs-primary-bg-subtle: #232847;
+    --bs-primary-text-emphasis: #c9d0ff;
 }
 
 
@@ -29,4 +31,34 @@ h1, h2, h3, h4, h5, h6, .font-titulo {
     --bs-btn-active-color: #0e1014;
     --bs-btn-active-bg: #93a0ff;
     --bs-btn-active-border-color: #93a0ff;
+    
 }
+
+.nav-pills {
+    --bs-nav-link-color: #c3c8d1;
+    --bs-nav-link-hover-color: var(--bs-body-color);
+    --bs-nav-link-font-size: .875rem;
+    --bs-nav-pills-link-active-bg: #1d212b;
+    --bs-nav-pills-link-active-color: var(--bs-body-color);
+}
+
+.nav-pills .nav-link.active {
+    font-weight: 500;
+}
+
+.card {
+    --bs-card-bg: #1a1e26;
+    --bs-card-border-color: #2a2f3a;
+}
+
+
+.punto {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+}
+
+.punto-ideas     { background-color: #9aa1ad; }
+.punto-por-hacer { background-color: #f3a35a; }
+.punto-en-ello   { background-color: #7c8cff; }
+.punto-hecho     { background-color: #5fd0b5; }
