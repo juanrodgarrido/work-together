@@ -71,7 +71,7 @@ require __DIR__ . '/../app/partials/header.php';
                             <button type="button" class="btn btn-outline-secondary">
                                 <i class="bi bi-person-plus me-1"></i>Invitar
                             </button>
-                            <button type="button" class="btn btn-primary fw-semibold">
+                            <button type="button" data-bs-toggle="modal" data-bs-target="#modalNuevaTarjeta" id="botonCrearTarjeta" class="btn btn-primary fw-semibold">
                                 <i class="bi bi-plus-lg me-1"></i>Nueva tarjeta
                             </button>
                         </div>
@@ -79,76 +79,61 @@ require __DIR__ . '/../app/partials/header.php';
                     </div>
                     <div class="row g-3">
                         <div class="col-12 col-md-6 col-xl-3">
-                            <section class="bg-body-tertiary border rounded-3 p-3 d-flex flex-column gap-2">
+                            <section data-columna="ideas"
+                                class="bg-body-tertiary border rounded-3 p-3 d-flex flex-column gap-2">
                                 <div class="d-flex align-items-center gap-2 small fw-semibold">
                                     <span class="punto punto-ideas rounded-circle"></span>Ideas
-                                    <span class="text-secondary">2</span>
+                                    <span class="text-secondary contador">0</span>
                                 </div>
-                                <article class="card">
-                                    <div class="card-body">
-                                        <p class="small fw-medium mb-0">Modo oscuro opcional</p>
-                                    </div>
-                                </article>
-                                <article class="card">
-                                    <div class="card-body">
-                                        <p class="small fw-medium mb-0">Exportar a PDF</p>
-                                    </div>
-                                </article>
+                                <div class="tarjetas d-flex flex-column gap-2">
+
+                                </div>
 
                             </section>
                         </div>
                         <div class="col-12 col-md-6 col-xl-3">
-                            <section class="bg-body-tertiary border rounded-3 p-3 d-flex flex-column gap-2">
+                            <section data-columna="por_hacer"
+                                class="bg-body-tertiary border rounded-3 p-3 d-flex flex-column gap-2">
                                 <div class="d-flex align-items-center gap-2 small fw-semibold">
                                     <span class="punto punto-por-hacer rounded-circle"></span>
                                     Por hacer
-                                    <span class="text-secondary">2</span>
+                                    <span class="text-secondary contador">0</span>
                                 </div>
-                                <article class="card">
-                                    <div class="card-body">
-                                        <p class="small fw-medium mb-0">Página de proyectos</p>
-                                    </div>
-                                </article>
-                                <article class="card">
-                                    <div class="card-body">
-                                        <p class="small fw-medium mb-0">Invitar miembros por email</p>
-                                    </div>
-                                </article>
+
+                                <div class="tarjetas d-flex flex-column gap-2">
+
+                                </div>
                             </section>
                         </div>
 
                         <div class="col-12 col-md-6 col-xl-3">
-                            <section class="bg-body-tertiary border rounded-3 p-3 d-flex flex-column gap-2">
+                            <section data-columna="en_ello"
+                                class="bg-body-tertiary border rounded-3 p-3 d-flex flex-column gap-2">
                                 <div class="d-flex align-items-center gap-2 small fw-semibold">
                                     <span class="punto punto-en-ello rounded-circle"></span>
                                     En ello
-                                    <span class="text-secondary">1</span>
+                                    <span class="text-secondary contador">0</span>
                                 </div>
-                                <article class="card">
-                                    <div class="card-body">
-                                        <p class="small fw-medium mb-0">Registro y login</p>
-                                    </div>
-                                </article>
+
+                                <div class="tarjetas d-flex flex-column gap-2">
+
+                                </div>
                             </section>
                         </div>
 
                         <div class="col-12 col-md-6 col-xl-3">
-                            <section class="bg-body-tertiary border rounded-3 p-3 d-flex flex-column gap-2">
+                            <section data-columna="hecho"
+                                class="bg-body-tertiary border rounded-3 p-3 d-flex flex-column gap-2">
                                 <div class="d-flex align-items-center gap-2 small fw-semibold">
                                     <span class="punto punto-hecho rounded-circle"></span>
                                     Hecho
-                                    <span class="text-secondary">2</span>
+                                    <span class="text-secondary contador">0</span>
                                 </div>
-                                <article class="card">
-                                    <div class="card-body">
-                                        <p class="small fw-medium mb-0">Entorno Docker</p>
-                                    </div>
-                                </article>
-                                <article class="card">
-                                    <div class="card-body">
-                                        <p class="small fw-medium mb-0">Base del backend</p>
-                                    </div>
-                                </article>
+
+                                <div class="tarjetas d-flex flex-column gap-2">
+
+                                </div>
+
                             </section>
                         </div>
 
@@ -177,6 +162,34 @@ require __DIR__ . '/../app/partials/header.php';
                         <label for="descripcionNuevo" class="form-label">Descripción <span
                                 class="text-secondary">(opcional)</span></label>
                         <textarea class="form-control" id="descripcionNuevo" rows="3" maxlength="100"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary fw-semibold">Crear</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalNuevaTarjeta" tabindex="-1" aria-labelledby="tituloNuevaTarjeta"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <form class="modal-content" id="formNuevaTarjeta">
+                <div class="modal-header">
+                    <h2 class="modal-title h5" id="tituloNuevaTarjeta">Nueva tarjeta</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body d-flex flex-column gap-3">
+                    <div class="alert alert-danger d-none mb-0" id="errorNuevaTarjeta"></div>
+                    <div>
+                        <label for="tituloTarjetaNueva" class="form-label">Título</label>
+                        <input type="text" class="form-control" id="tituloTarjetaNueva" maxlength="50" required>
+                    </div>
+                    <div>
+                        <label for="descripcionTarjetaNueva" class="form-label">Descripción <span
+                                class="text-secondary">(opcional)</span></label>
+                        <textarea class="form-control" id="descripcionTarjetaNueva" rows="3" maxlength="300"></textarea>
                     </div>
                 </div>
                 <div class="modal-footer">

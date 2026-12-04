@@ -1,4 +1,5 @@
 import { peticionAPI } from "./api.js";
+import { cargarTarjetas } from "./tarjetas.js";
 
 const listaPropios = document.getElementById("listaPropios");
 const listaCompartidos = document.getElementById("listaCompartidos");
@@ -14,6 +15,7 @@ const descripcionNuevo = document.getElementById("descripcionNuevo");
 const errorNuevoProyecto = document.getElementById("errorNuevoProyecto");
 const botonBorrarProyecto = document.getElementById("botonBorrarProyecto");
 const barraLateral = document.getElementById('barraLateral');
+const botonCrearTarjeta = document.getElementById('botonCrearTarjeta');
 let proyectoActual = null;
 
 function abrirProyecto(proyecto, esPropio, etiquetaEnlace) {
@@ -29,14 +31,16 @@ function abrirProyecto(proyecto, esPropio, etiquetaEnlace) {
   badgeProyecto.classList.toggle("d-none", !esPropio);
   proyectoActual = proyecto;
   botonBorrarProyecto.classList.toggle("d-none", !esPropio);
+  botonCrearTarjeta.classList.toggle("d-none", !esPropio);
   bootstrap.Offcanvas.getInstance(barraLateral)?.hide();
+  cargarTarjetas(proyecto.id);
 }
 
 function crearEnlace(proyecto, esPropio) {
   const etiquetaEnlace = document.createElement("a");
   etiquetaEnlace.href = "#";
   etiquetaEnlace.className = "nav-link";
-  etiquetaEnlace.textContent = proyecto.nombre;
+  etiquetaEnlace.textContent = proyecto.nombre; 
   etiquetaEnlace.dataset.id = proyecto.id;
 
   etiquetaEnlace.addEventListener("click", (evento) => {
@@ -101,7 +105,7 @@ formNuevoProyecto.addEventListener("submit", async (evento) => {
 });
 
 botonBorrarProyecto.addEventListener('click', async () => {
-    const confirmado = confirm(`¿Borrar "${proyectoActual.nombre}"? Se borrarán también sus tarjetas.`);
+    const confirmado = confirm(`Borrar "${proyectoActual.nombre}"? Se borrarán también sus tarjetas.`);
     if (!confirmado) {
         return;
     }
