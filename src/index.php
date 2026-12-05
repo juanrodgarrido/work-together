@@ -71,7 +71,8 @@ require __DIR__ . '/../app/partials/header.php';
                             <button type="button" class="btn btn-outline-secondary">
                                 <i class="bi bi-person-plus me-1"></i>Invitar
                             </button>
-                            <button type="button" data-bs-toggle="modal" data-bs-target="#modalNuevaTarjeta" id="botonCrearTarjeta" class="btn btn-primary fw-semibold">
+                            <button type="button" data-bs-toggle="modal" data-bs-target="#modalNuevaTarjeta"
+                                id="botonCrearTarjeta" class="btn btn-primary fw-semibold">
                                 <i class="bi bi-plus-lg me-1"></i>Nueva tarjeta
                             </button>
                         </div>
@@ -95,7 +96,7 @@ require __DIR__ . '/../app/partials/header.php';
                             <section data-columna="por_hacer"
                                 class="bg-body-tertiary border rounded-3 p-3 d-flex flex-column gap-2">
                                 <div class="d-flex align-items-center gap-2 small fw-semibold">
-                                    <span class="punto punto-por-hacer rounded-circle"></span>
+                                    <span class="punto punto-por_hacer rounded-circle"></span>
                                     Por hacer
                                     <span class="text-secondary contador">0</span>
                                 </div>
@@ -110,7 +111,7 @@ require __DIR__ . '/../app/partials/header.php';
                             <section data-columna="en_ello"
                                 class="bg-body-tertiary border rounded-3 p-3 d-flex flex-column gap-2">
                                 <div class="d-flex align-items-center gap-2 small fw-semibold">
-                                    <span class="punto punto-en-ello rounded-circle"></span>
+                                    <span class="punto punto-en_ello rounded-circle"></span>
                                     En ello
                                     <span class="text-secondary contador">0</span>
                                 </div>
@@ -195,6 +196,55 @@ require __DIR__ . '/../app/partials/header.php';
                 <div class="modal-footer">
                     <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
                     <button type="submit" class="btn btn-primary fw-semibold">Crear</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalAbrirTarjeta" tabindex="-1" aria-labelledby="encabezadoAbrirTarjeta" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <form class="modal-content" id="formAbrirTarjeta">
+                <div class="modal-header">
+                    <div class="d-flex align-items-center gap-2">
+                        <h2 class="modal-title h5 lh-1" id="encabezadoAbrirTarjeta">Editar tarjeta</h2>
+                        <span
+                            class="badge rounded-pill border text-secondary fw-normal d-inline-flex align-items-center gap-1">
+                            <span id="puntoAbrirTarjeta"></span>
+                            <span id="columnaAbrirTarjeta"></span>
+                        </span>
+                    </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+
+                <div class="modal-body d-flex flex-column gap-3">
+                    <div class="alert alert-danger d-none mb-0" id="errorAbrirTarjeta"></div>
+
+                    <div class="d-flex flex-column gap-3" id="camposAbrirTarjeta">
+                        <div>
+                            <label for="tituloAbrirTarjeta" class="form-label">Título</label>
+                            <input type="text" class="form-control" id="tituloAbrirTarjeta" maxlength="50" required>
+                        </div>
+                        <div>
+                            <label for="descripcionAbrirTarjeta" class="form-label">Descripción <span
+                                    class="text-secondary">(opcional)</span></label>
+                            <textarea class="form-control" id="descripcionAbrirTarjeta" rows="4"
+                                maxlength="300"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="d-none" id="lecturaAbrirTarjeta">
+                        <p class="small text-secondary mb-1">Descripción</p>
+                        <p class="mb-0" id="descripcionLecturaTarjeta" style="white-space: pre-line;"></p>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline-danger me-auto" id="botonBorrarTarjeta">
+                        <i class="bi bi-trash me-1"></i>Borrar
+                    </button>
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal"
+                        id="botonCerrarTarjeta">Cancelar</button>
+                    <button type="submit" class="btn btn-primary fw-semibold" id="botonGuardarTarjeta">Guardar</button>
                 </div>
             </form>
         </div>

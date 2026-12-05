@@ -1,6 +1,8 @@
 <?php
 require_once __DIR__ . "/../../app/lib/conexion.php";
 require_once __DIR__ . "/../../app/lib/auth.php";
+require_once __DIR__ . "/../../app/lib/permisos.php";
+
 exigirLoginAPI();
 
 $idUsuario = new MongoDB\BSON\ObjectId(usuarioActual()['id']);
@@ -19,17 +21,9 @@ if ($_SERVER['REQUEST_METHOD'] === "GET") {
     }
 
 
-
-    $resultadoProyecto = $bd->proyectos->findOne([
-        "_id" => $idProyectoMongo,
-        '$or' => [["organizador_id" => $idUsuario], ["miembros" => $idUsuario]]
-    ]);
-
-    if ($resultadoProyecto === null) {
+    if (!tieneAcceso($bd, $idProyectoMongo, $idUsuario)) {
         responderError("El proyecto no existe o no tienes acceso", 404);
     }
-
-
 
     $resultadoTarjetas = $coleccion->find(
         ["proyecto_id" => $idProyectoMongo],
@@ -72,12 +66,7 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
         responderError("Id de proyecto no válido", 400);
     }
 
-    $resultadoProyecto = $bd->proyectos->findOne([
-        "_id" => $idProyectoMongo,
-        "organizador_id" => $idUsuario
-    ]);
-
-    if ($resultadoProyecto === null) {
+    if (!esOrganizador($bd, $idProyectoMongo, $idUsuario)) {
         responderError("El proyecto no existe o no tienes acceso", 404);
     }
 
@@ -105,6 +94,94 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
 
 
 
+
+
+}
+
+
+if ($_SERVER['REQUEST_METHOD'] === "PATCH") {
+    $datos = json_decode(file_get_contents('php://input'), true);
+    $idTarjeta = trim($datos['id'] ?? "");
+    $titulo = trim($datos['titulo'] ?? "");
+    $descripcion = trim($datos['descripcion'] ?? "");
+
+    if ($titulo === "") {
+        responderError("El titulo de la tarjeta es obligatorio", 400);
+    }
+
+    if (mb_strlen($titulo) > 50) {
+        responderError("El titulo de la tarjeta es demasiado largo", 400);
+    }
+    if (mb_strlen($descripcion) > 300) {
+        responderError("La descripcion de la tarjeta es demasiado larga", 400);
+    }
+
+    try {
+        $idTarjetaMongo = new MongoDB\BSON\ObjectId($idTarjeta);
+    } catch (MongoDB\Driver\Exception\InvalidArgumentException $e) {
+        responderError("Id de la tarjeta no válido", 400);
+    }
+
+
+    $tarjeta = $coleccion->findOne([
+        "_id" => $idTarjetaMongo
+    ]);
+
+    if ($tarjeta === null) {
+        responderError("La tarjeta no existe o no tienes acceso", 404);
+    }
+
+    if (!esOrganizador($bd, $tarjeta['proyecto_id'], $idUsuario)) {
+        responderError("La tarjeta no existe o no tienes acceso", 404);
+    }
+
+    $coleccion->updateOne([
+        "_id" => $idTarjetaMongo,
+    ], ['$set' => ["titulo" => $titulo, "descripcion" => $descripcion]]);
+
+    responderJSON(["id" => $idTarjeta, "titulo" => $titulo, "descripcion" => $descripcion, "columna" => $tarjeta['columna'], "orden" => $tarjeta['orden']], 200);
+
+
+
+}
+
+if ($_SERVER['REQUEST_METHOD'] === "DELETE") {
+
+    $datos = json_decode(file_get_contents('php://input'), true);
+    $idTarjeta = trim($datos['id'] ?? "");
+
+    try {
+        $idTarjetaMongo = new MongoDB\BSON\ObjectId($idTarjeta);
+    } catch (MongoDB\Driver\Exception\InvalidArgumentException $e) {
+        responderError("Id de la tarjeta no válido", 400);
+    }
+
+    $tarjeta = $coleccion->findOne([
+        "_id" => $idTarjetaMongo
+    ]);
+
+    if ($tarjeta === null) {
+        responderError("La tarjeta no existe o no tienes acceso", 404);
+    }
+
+    if (!esOrganizador($bd, $tarjeta['proyecto_id'], $idUsuario)) {
+        responderError("La tarjeta no existe o no tienes acceso", 404);
+    }
+
+    $coleccion->deleteOne([
+        "_id" => $idTarjetaMongo,
+    ]);
+
+    $coleccion->updateMany(
+        [
+            "proyecto_id" => $tarjeta['proyecto_id'],
+            "columna" => $tarjeta['columna'],
+            "orden" => ['$gt' => $tarjeta['orden']]
+        ],
+        ['$inc' => ["orden" => -1]]
+    );
+
+    responderJSON(["id" => $idTarjeta, "titulo" => $tarjeta['titulo'], "descripcion" => $tarjeta['descripcion'], "columna" => $tarjeta['columna'], "orden" => $tarjeta['orden']], 200);
 
 
 }

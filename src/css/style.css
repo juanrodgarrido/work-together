@@ -59,6 +59,6 @@ h1, h2, h3, h4, h5, h6, .font-titulo {
 }
 
 .punto-ideas     { background-color: #9aa1ad; }
-.punto-por-hacer { background-color: #f3a35a; }
-.punto-en-ello   { background-color: #7c8cff; }
+.punto-por_hacer { background-color: #f3a35a; }
+.punto-en_ello   { background-color: #7c8cff; }
 .punto-hecho     { background-color: #5fd0b5; }

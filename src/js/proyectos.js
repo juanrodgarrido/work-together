@@ -33,7 +33,7 @@ function abrirProyecto(proyecto, esPropio, etiquetaEnlace) {
   botonBorrarProyecto.classList.toggle("d-none", !esPropio);
   botonCrearTarjeta.classList.toggle("d-none", !esPropio);
   bootstrap.Offcanvas.getInstance(barraLateral)?.hide();
-  cargarTarjetas(proyecto.id);
+  cargarTarjetas(proyecto.id, esPropio);
 }
 
 function crearEnlace(proyecto, esPropio) {
