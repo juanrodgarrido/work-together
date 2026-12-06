@@ -49,6 +49,8 @@ for (const cadaColumna of document.querySelectorAll(".tarjetas")) {
         return;
       }
 
+      actualizarContadores();
+
       const idTarjeta = evento.item.dataset.id;
       const columna = evento.to.closest("[data-columna]").dataset.columna;
       const orden = evento.newIndex;
@@ -88,12 +90,15 @@ export async function cargarTarjetas(idProyecto, esPropio) {
       columna.querySelector(".tarjetas").append(crearTarjeta(tarjeta));
     }
 
-    for (const columna of document.querySelectorAll("[data-columna]")) {
-      const numero = columna.querySelector(".tarjetas").children.length;
-      columna.querySelector(".contador").textContent = numero;
-    }
+    actualizarContadores();
   } catch (error) {
     console.error(error);
+  }
+}
+function actualizarContadores() {
+  for (const columna of document.querySelectorAll("[data-columna]")) {
+    const numero = columna.querySelector(".tarjetas").children.length;
+    columna.querySelector(".contador").textContent = numero;
   }
 }
 
