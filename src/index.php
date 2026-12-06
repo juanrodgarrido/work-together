@@ -250,6 +250,7 @@ require __DIR__ . '/../app/partials/header.php';
         </div>
     </div>
 </div>
+<script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.7/Sortable.min.js"></script>
 <script type="module" src="/js/proyectos.js"></script>
 
 <?php

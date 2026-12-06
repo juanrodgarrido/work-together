@@ -62,3 +62,18 @@ h1, h2, h3, h4, h5, h6, .font-titulo {
 .punto-por_hacer { background-color: #f3a35a; }
 .punto-en_ello   { background-color: #7c8cff; }
 .punto-hecho     { background-color: #5fd0b5; }
+
+.sortable-ghost {
+    --bs-card-bg: transparent;
+    --bs-card-border-color: #3a4050;
+    border-style: dashed;
+}
+
+.sortable-ghost > * {
+    visibility: hidden;
+}
+
+.sortable-drag {
+    opacity: 1 !important;     
+    box-shadow: 0 .75rem 1.5rem rgba(0, 0, 0, .5);
+}

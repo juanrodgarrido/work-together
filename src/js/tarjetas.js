@@ -38,6 +38,35 @@ const nombresColumnas = {
   hecho: "Hecho",
 };
 
+for (const cadaColumna of document.querySelectorAll(".tarjetas")) {
+  new Sortable(cadaColumna, {
+    group: "tablero",
+    forceFallback: true,
+    delay: 150,
+    delayOnTouchOnly: true,
+    onEnd: async (evento) => {
+      if (evento.from === evento.to && evento.oldIndex === evento.newIndex) {
+        return;
+      }
+
+      const idTarjeta = evento.item.dataset.id;
+      const columna = evento.to.closest("[data-columna]").dataset.columna;
+      const orden = evento.newIndex;
+
+      try {
+        await peticionAPI("/api/mover.php", "PATCH", {
+          id: idTarjeta,
+          columna: columna,
+          orden: orden,
+        });
+      } catch (error) {
+        alert(error.message);
+      }
+      cargarTarjetas(idProyectoAbierto, esPropioAbierto);
+    },
+  });
+}
+
 export async function cargarTarjetas(idProyecto, esPropio) {
   idProyectoAbierto = idProyecto;
   esPropioAbierto = esPropio;
@@ -49,6 +78,7 @@ export async function cargarTarjetas(idProyecto, esPropio) {
 
     for (const cadaColumna of document.querySelectorAll(".tarjetas")) {
       cadaColumna.replaceChildren();
+      Sortable.get(cadaColumna).option("disabled", !esPropio);
     }
 
     for (const tarjeta of tarjetas) {
@@ -91,7 +121,6 @@ function crearTarjeta(tarjeta) {
 }
 
 function abrirTarjeta(tarjeta) {
-
   tarjetaAbierta = tarjeta;
   errorAbrirTarjeta.classList.add("d-none");
   tituloAbrirTarjeta.value = tarjeta.titulo;
@@ -109,7 +138,6 @@ function abrirTarjeta(tarjeta) {
   botonBorrarTarjeta.classList.toggle("d-none", !esPropioAbierto);
   botonGuardarTarjeta.classList.toggle("d-none", !esPropioAbierto);
   botonCerrarTarjeta.textContent = esPropioAbierto ? "Cancelar" : "Cerrar";
-  
 
   bootstrap.Modal.getOrCreateInstance(modalAbrirTarjeta).show();
 }
