@@ -30,6 +30,13 @@ const descripcionLecturaTarjeta = document.getElementById(
 const botonBorrarTarjeta = document.getElementById("botonBorrarTarjeta");
 const botonCerrarTarjeta = document.getElementById("botonCerrarTarjeta");
 const botonGuardarTarjeta = document.getElementById("botonGuardarTarjeta");
+const listaChecklist = document.getElementById("listaChecklist");
+const contadorChecklist = document.getElementById("contadorChecklist");
+const barraChecklist = document.getElementById("barraChecklist");
+const filaNuevoElemento = document.getElementById("filaNuevoElemento");
+const nuevoElemento = document.getElementById("nuevoElemento");
+const botonAnadirElemento = document.getElementById("botonAnadirElemento");
+const bloqueChecklist = document.getElementById("bloqueChecklist");
 
 const nombresColumnas = {
   ideas: "Ideas",
@@ -116,6 +123,35 @@ function crearTarjeta(tarjeta) {
   titulo.textContent = tarjeta.titulo;
 
   cuerpo.append(titulo);
+
+  const total = tarjeta.checklist.length;
+  const hechos = tarjeta.checklist.filter((elemento) => elemento.hecho).length;
+
+  if (total > 0) {
+    const resumen = document.createElement("div");
+    resumen.className =
+      "d-flex align-items-center gap-2 small text-secondary mt-2";
+
+    const icono = document.createElement("i");
+    icono.className = "bi bi-check2-square";
+
+    const textoResumen = document.createElement("span");
+    textoResumen.textContent = `${hechos}/${total}`;
+
+    const barra = document.createElement("div");
+    barra.className = "progress flex-grow-1";
+    barra.style.height = "4px";
+    barra.classList.toggle("completa", hechos === total);
+
+    const relleno = document.createElement("div");
+    relleno.className = "progress-bar";
+    relleno.style.width = `${(hechos / total) * 100}%`;
+
+    barra.append(relleno);
+    resumen.append(icono, textoResumen, barra);
+    cuerpo.append(resumen);
+  }
+
   articulo.append(cuerpo);
 
   articulo.addEventListener("click", () => {
@@ -128,6 +164,7 @@ function crearTarjeta(tarjeta) {
 function abrirTarjeta(tarjeta) {
   tarjetaAbierta = tarjeta;
   errorAbrirTarjeta.classList.add("d-none");
+  nuevoElemento.value = "";
   tituloAbrirTarjeta.value = tarjeta.titulo;
   descripcionAbrirTarjeta.value = tarjeta.descripcion;
   columnaAbrirTarjeta.textContent = nombresColumnas[tarjeta.columna];
@@ -143,8 +180,107 @@ function abrirTarjeta(tarjeta) {
   botonBorrarTarjeta.classList.toggle("d-none", !esPropioAbierto);
   botonGuardarTarjeta.classList.toggle("d-none", !esPropioAbierto);
   botonCerrarTarjeta.textContent = esPropioAbierto ? "Cancelar" : "Cerrar";
+  filaNuevoElemento.classList.toggle("d-none", !esPropioAbierto);
+  bloqueChecklist.classList.toggle(
+    "d-none",
+    !esPropioAbierto && tarjeta.checklist.length === 0,
+  );
+  pintarChecklist(tarjeta.checklist);
 
   bootstrap.Modal.getOrCreateInstance(modalAbrirTarjeta).show();
+}
+
+function pintarChecklist(checklist) {
+  listaChecklist.replaceChildren();
+
+  for (const elemento of checklist) {
+    const fila = document.createElement("div");
+    fila.className = "d-flex align-items-center";
+
+    const grupo = document.createElement("div");
+    grupo.className = "form-check mb-0";
+
+    const casilla = document.createElement("input");
+    casilla.type = "checkbox";
+    casilla.className = "form-check-input";
+    casilla.id = `elemento-${elemento.id}`;
+    casilla.checked = elemento.hecho;
+
+    casilla.addEventListener("change", async () => {
+      errorAbrirTarjeta.classList.add("d-none");
+
+      try {
+        const checklistNueva = await peticionAPI(
+          "/api/checklist.php",
+          "PATCH",
+          {
+            id: tarjetaAbierta.id,
+            elemento: elemento.id,
+            hecho: casilla.checked,
+          },
+        );
+
+        tarjetaAbierta.checklist = checklistNueva;
+        pintarChecklist(checklistNueva);
+        cargarTarjetas(idProyectoAbierto, esPropioAbierto);
+      } catch (error) {
+        casilla.checked = !casilla.checked;
+        errorAbrirTarjeta.textContent = error.message;
+        errorAbrirTarjeta.classList.remove("d-none");
+      }
+    });
+
+    const etiqueta = document.createElement("label");
+    etiqueta.className = "form-check-label";
+    etiqueta.htmlFor = casilla.id;
+    etiqueta.textContent = elemento.texto;
+    etiqueta.classList.toggle("text-decoration-line-through", elemento.hecho);
+    etiqueta.classList.toggle("text-secondary", elemento.hecho);
+
+    const botonBorrar = document.createElement("button");
+    botonBorrar.type = "button";
+    botonBorrar.className = "btn btn-sm btn-link text-secondary ms-auto";
+    botonBorrar.setAttribute("aria-label", "Borrar elemento");
+    botonBorrar.classList.toggle("d-none", !esPropioAbierto);  
+
+    botonBorrar.addEventListener("click", async () => {
+      errorAbrirTarjeta.classList.add("d-none");
+
+      try {
+        const checklistNueva = await peticionAPI("/api/checklist.php", "DELETE", {
+          id: tarjetaAbierta.id,
+          elemento: elemento.id,
+        });
+
+        tarjetaAbierta.checklist = checklistNueva;
+        pintarChecklist(checklistNueva);
+        cargarTarjetas(idProyectoAbierto, esPropioAbierto);
+      } catch (error) {
+        errorAbrirTarjeta.textContent = error.message;
+        errorAbrirTarjeta.classList.remove("d-none");
+      }
+    });
+
+    const iconoBorrar = document.createElement("i");
+    iconoBorrar.className = "bi bi-x";
+
+    botonBorrar.append(iconoBorrar);
+    grupo.append(casilla, etiqueta);
+    fila.append(grupo, botonBorrar);
+    listaChecklist.append(fila);
+  }
+
+  const total = checklist.length;
+  const hechos = checklist.filter((elemento) => elemento.hecho).length;
+  const porcentaje = total > 0 ? (hechos / total) * 100 : 0;
+
+  contadorChecklist.textContent = `${hechos}/${total}`;
+  barraChecklist.style.width = `${porcentaje}%`;
+  barraChecklist.parentElement.setAttribute("aria-valuenow", porcentaje);
+  barraChecklist.parentElement.classList.toggle(
+    "completa",
+    total > 0 && hechos === total,
+  );
 }
 
 formNuevaTarjeta.addEventListener("submit", async (evento) => {
@@ -202,5 +338,32 @@ botonBorrarTarjeta.addEventListener("click", async () => {
   } catch (error) {
     errorAbrirTarjeta.textContent = error.message;
     errorAbrirTarjeta.classList.remove("d-none");
+  }
+});
+
+botonAnadirElemento.addEventListener("click", async () => {
+  errorAbrirTarjeta.classList.add("d-none");
+
+  try {
+    const checklist = await peticionAPI("/api/checklist.php", "POST", {
+      id: tarjetaAbierta.id,
+      texto: nuevoElemento.value,
+    });
+
+    tarjetaAbierta.checklist = checklist;
+    pintarChecklist(checklist);
+    nuevoElemento.value = "";
+    nuevoElemento.focus();
+    cargarTarjetas(idProyectoAbierto, esPropioAbierto);
+  } catch (error) {
+    errorAbrirTarjeta.textContent = error.message;
+    errorAbrirTarjeta.classList.remove("d-none");
+  }
+});
+
+nuevoElemento.addEventListener("keydown", (evento) => {
+  if (evento.key === "Enter") {
+    evento.preventDefault();
+    botonAnadirElemento.click();
   }
 });

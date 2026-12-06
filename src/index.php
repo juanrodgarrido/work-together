@@ -201,7 +201,8 @@ require __DIR__ . '/../app/partials/header.php';
         </div>
     </div>
 
-    <div class="modal fade" id="modalAbrirTarjeta" tabindex="-1" aria-labelledby="encabezadoAbrirTarjeta" aria-hidden="true">
+    <div class="modal fade" id="modalAbrirTarjeta" tabindex="-1" aria-labelledby="encabezadoAbrirTarjeta"
+        aria-hidden="true">
         <div class="modal-dialog modal-dialog-centered">
             <form class="modal-content" id="formAbrirTarjeta">
                 <div class="modal-header">
@@ -236,6 +237,29 @@ require __DIR__ . '/../app/partials/header.php';
                         <p class="small text-secondary mb-1">Descripción</p>
                         <p class="mb-0" id="descripcionLecturaTarjeta" style="white-space: pre-line;"></p>
                     </div>
+
+                     <div class="d-flex flex-column gap-2" id="bloqueChecklist">
+                        <div class="d-flex justify-content-between">
+                            <span class="small text-secondary">Checklist</span>
+                            <span class="small text-secondary" id="contadorChecklist">0/0</span>
+                        </div>
+
+                        <div class="progress" style="height: 4px;" role="progressbar"
+                            aria-label="Progreso de la checklist" aria-valuenow="0" aria-valuemin="0"
+                            aria-valuemax="100">
+                            <div class="progress-bar" id="barraChecklist" style="width: 0%;"></div>
+                        </div>
+
+                        <div class="d-flex flex-column gap-1" id="listaChecklist"></div>
+
+                        <div class="input-group" id="filaNuevoElemento">
+                            <input type="text" class="form-control" id="nuevoElemento" placeholder="Nuevo elemento"
+                                maxlength="100" aria-label="Nuevo elemento">
+                            <button type="button" class="btn btn-outline-secondary"
+                                id="botonAnadirElemento">Añadir</button>
+                        </div>
+                    </div>
+
                 </div>
 
                 <div class="modal-footer">

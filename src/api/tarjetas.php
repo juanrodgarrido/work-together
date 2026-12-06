@@ -33,7 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === "GET") {
     $listaTarjetas = [];
 
     foreach ($resultadoTarjetas as $tarjeta) {
-        $listaTarjetas[] = ["id" => (string) $tarjeta["_id"], "titulo" => $tarjeta['titulo'], "descripcion" => $tarjeta['descripcion'], "columna" => $tarjeta['columna'], "orden" => $tarjeta['orden']];
+        $listaTarjetas[] = ["id" => (string) $tarjeta["_id"], "titulo" => $tarjeta['titulo'], "descripcion" => $tarjeta['descripcion'], "columna" => $tarjeta['columna'], "orden" => $tarjeta['orden'], "checklist" => $tarjeta['checklist'] ?? []];
     }
 
     responderJSON($listaTarjetas, 200);
