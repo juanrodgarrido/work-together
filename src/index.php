@@ -68,7 +68,8 @@ require __DIR__ . '/../app/partials/header.php';
                                 aria-label="Borrar proyecto">
                                 <i class="bi bi-trash"></i>
                             </button>
-                            <button type="button" class="btn btn-outline-secondary">
+                            <button type="button" class="btn btn-outline-secondary" id="botonInvitar"
+                                data-bs-toggle="modal" data-bs-target="#modalMiembros">
                                 <i class="bi bi-person-plus me-1"></i>Invitar
                             </button>
                             <button type="button" data-bs-toggle="modal" data-bs-target="#modalNuevaTarjeta"
@@ -238,7 +239,7 @@ require __DIR__ . '/../app/partials/header.php';
                         <p class="mb-0" id="descripcionLecturaTarjeta" style="white-space: pre-line;"></p>
                     </div>
 
-                     <div class="d-flex flex-column gap-2" id="bloqueChecklist">
+                    <div class="d-flex flex-column gap-2" id="bloqueChecklist">
                         <div class="d-flex justify-content-between">
                             <span class="small text-secondary">Checklist</span>
                             <span class="small text-secondary" id="contadorChecklist">0/0</span>
@@ -271,6 +272,32 @@ require __DIR__ . '/../app/partials/header.php';
                     <button type="submit" class="btn btn-primary fw-semibold" id="botonGuardarTarjeta">Guardar</button>
                 </div>
             </form>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalMiembros" tabindex="-1" aria-labelledby="tituloMiembros" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title h5" id="tituloMiembros">Miembros</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body d-flex flex-column gap-3">
+                    <div class="alert alert-danger d-none mb-0" id="errorInvitar"></div>
+
+                    <form id="formInvitar">
+                        <div class="input-group">
+                            <input type="email" class="form-control" id="emailInvitar" placeholder="Email del usuario"
+                                maxlength="100" required aria-label="Email del usuario">
+                            <button type="submit" class="btn btn-primary fw-semibold">Invitar</button>
+                        </div>
+                    </form>
+
+                    <div class="d-flex flex-column gap-2" id="listaMiembros">
+                        
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </div>

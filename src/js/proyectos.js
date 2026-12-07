@@ -1,5 +1,6 @@
 import { peticionAPI } from "./api.js";
 import { cargarTarjetas } from "./tarjetas.js";
+import { cargarMiembros } from "./miembros.js";
 
 const listaPropios = document.getElementById("listaPropios");
 const listaCompartidos = document.getElementById("listaCompartidos");
@@ -16,6 +17,8 @@ const errorNuevoProyecto = document.getElementById("errorNuevoProyecto");
 const botonBorrarProyecto = document.getElementById("botonBorrarProyecto");
 const barraLateral = document.getElementById('barraLateral');
 const botonCrearTarjeta = document.getElementById('botonCrearTarjeta');
+const botonInvitar = document.getElementById("botonInvitar");
+
 let proyectoActual = null;
 
 function abrirProyecto(proyecto, esPropio, etiquetaEnlace) {
@@ -32,8 +35,10 @@ function abrirProyecto(proyecto, esPropio, etiquetaEnlace) {
   proyectoActual = proyecto;
   botonBorrarProyecto.classList.toggle("d-none", !esPropio);
   botonCrearTarjeta.classList.toggle("d-none", !esPropio);
+    botonInvitar.classList.toggle("d-none", !esPropio);
   bootstrap.Offcanvas.getInstance(barraLateral)?.hide();
   cargarTarjetas(proyecto.id, esPropio);
+  cargarMiembros(proyecto.id);
 }
 
 function crearEnlace(proyecto, esPropio) {

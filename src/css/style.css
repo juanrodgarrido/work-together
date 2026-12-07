@@ -34,6 +34,21 @@ h1, h2, h3, h4, h5, h6, .font-titulo {
     
 }
 
+.btn-outline-secondary {
+    --bs-btn-color: #c3c8d1;
+    --bs-btn-border-color: #2d323c;
+    --bs-btn-hover-color: #e6e8ec;
+    --bs-btn-hover-bg: #1d212b;
+    --bs-btn-hover-border-color: #3a4050;
+    --bs-btn-active-color: #e6e8ec;
+    --bs-btn-active-bg: #1d212b;
+    --bs-btn-active-border-color: #3a4050;
+
+
+}
+
+
+
 .nav-pills {
     --bs-nav-link-color: #c3c8d1;
     --bs-nav-link-hover-color: var(--bs-body-color);
@@ -75,6 +90,11 @@ h1, h2, h3, h4, h5, h6, .font-titulo {
     display: inline-block;
     width: 8px;
     height: 8px;
+}
+
+.avatar {
+    width: 32px;
+    height: 32px;
 }
 
 .punto-ideas     { background-color: #9aa1ad; }
