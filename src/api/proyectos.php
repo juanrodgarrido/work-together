@@ -42,9 +42,10 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
     if (mb_strlen($nombre) > 30) {
         responderError("El nombre del proyecto es demasiado largo", 400);
     }
+    
     if (mb_strlen($descripcion) > 100) {
         responderError("La descripcion del proyecto es demasiado larga", 400);
-    }
+    }       
 
     $resultado = $coleccion->insertOne([
         'nombre' => $nombre,

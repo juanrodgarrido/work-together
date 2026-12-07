@@ -60,6 +60,7 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
         responderError("La descripcion de la tarjeta es demasiado larga", 400);
     }
 
+
     try {
         $idProyectoMongo = new MongoDB\BSON\ObjectId($idProyecto);
     } catch (MongoDB\Driver\Exception\InvalidArgumentException $e) {
@@ -85,6 +86,7 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
         "creado" => new MongoDB\BSON\UTCDateTime()
     ]);
 
+
     $idResultado = $resultado->getInsertedId();
 
 
@@ -101,7 +103,7 @@ if ($_SERVER['REQUEST_METHOD'] === "POST") {
 
 if ($_SERVER['REQUEST_METHOD'] === "PATCH") {
     $datos = json_decode(file_get_contents('php://input'), true);
-    $idTarjeta = trim($datos['id'] ?? "");
+    $idTarjeta = trim($datos['id'] ?? "");          
     $titulo = trim($datos['titulo'] ?? "");
     $descripcion = trim($datos['descripcion'] ?? "");
 

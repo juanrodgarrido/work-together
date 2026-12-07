@@ -16,7 +16,7 @@ require __DIR__ . '/../app/partials/header.php';
                     aria-labelledby="barraLateralTitulo">
 
                     <div class="offcanvas-header border-bottom">
-                        <h5 class="offcanvas-title" id="barraLateralTitulo">Proyectos</h5>
+                        <h5 class="offcanvas-title"  id="barraLateralTitulo">Proyectos</h5>
                         <button type="button" class="btn-close" data-bs-dismiss="offcanvas"
                             data-bs-target="#barraLateral" aria-label="Cerrar"></button>
                     </div>
@@ -47,14 +47,14 @@ require __DIR__ . '/../app/partials/header.php';
 
             <main class="col-lg-9 col-xl-10 h-100 overflow-auto p-4">
                 <div id="sinProyectos" class="d-none text-center py-5">
-                    <p class="text-secondary mb-3">Aún no tienes proyectos</p>
+                    <p class="text-secondary mb-3">Aun no tienes proyectos</p>
                     <button type="button" class="btn btn-primary fw-semibold" id="botonCrearPrimero"
                         data-bs-toggle="modal" data-bs-target="#modalNuevoProyecto">
                         <i class="bi bi-plus-lg me-1"></i>Crear proyecto
                     </button>
                 </div>
                 <div id="contenidoProyecto">
-                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+                    <div class="d-flex flex-wrap  justify-content-between align-items-center gap-3 mb-4">
                         <div>
                             <div class="d-flex align-items-center gap-2">
                                 <h1 class="h3 mb-0" id="nombreProyecto"></h1>
@@ -183,7 +183,7 @@ require __DIR__ . '/../app/partials/header.php';
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
                 </div>
                 <div class="modal-body d-flex flex-column gap-3">
-                    <div class="alert alert-danger d-none mb-0" id="errorNuevaTarjeta"></div>
+                    <div class="alert alert-danger  d-none mb-0" id="errorNuevaTarjeta"></div>
                     <div>
                         <label for="tituloTarjetaNueva" class="form-label">Título</label>
                         <input type="text" class="form-control" id="tituloTarjetaNueva" maxlength="50" required>
@@ -212,7 +212,7 @@ require __DIR__ . '/../app/partials/header.php';
                         <span
                             class="badge rounded-pill border text-secondary fw-normal d-inline-flex align-items-center gap-1">
                             <span id="puntoAbrirTarjeta"></span>
-                            <span id="columnaAbrirTarjeta"></span>
+                            <span id="columnaAbrirTarjeta"></span>  
                         </span>
                     </div>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
@@ -227,17 +227,12 @@ require __DIR__ . '/../app/partials/header.php';
                             <input type="text" class="form-control" id="tituloAbrirTarjeta" maxlength="50" required>
                         </div>
                         <div>
-                            <label for="descripcionAbrirTarjeta" class="form-label">Descripción <span
+                            <label for="descripcionAbrirTarjeta" class="form-label">Descripcion <span
                                     class="text-secondary">(opcional)</span></label>
                             <textarea class="form-control" id="descripcionAbrirTarjeta" rows="4"
                                 maxlength="300"></textarea>
                         </div>
-                    </div>
-
-                    <div class="d-none" id="lecturaAbrirTarjeta">
-                        <p class="small text-secondary mb-1">Descripción</p>
-                        <p class="mb-0" id="descripcionLecturaTarjeta" style="white-space: pre-line;"></p>
-                    </div>
+                    </div>                    
 
                     <div class="d-flex flex-column gap-2" id="bloqueChecklist">
                         <div class="d-flex justify-content-between">
@@ -268,7 +263,7 @@ require __DIR__ . '/../app/partials/header.php';
                         <i class="bi bi-trash me-1"></i>Borrar
                     </button>
                     <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal"
-                        id="botonCerrarTarjeta">Cancelar</button>
+                        id="botonCerrarTarjeta">Cancelar</button>   
                     <button type="submit" class="btn btn-primary fw-semibold" id="botonGuardarTarjeta">Guardar</button>
                 </div>
             </form>
@@ -301,9 +296,12 @@ require __DIR__ . '/../app/partials/header.php';
         </div>
     </div>
 </div>
+
+
 <script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.7/Sortable.min.js"></script>
 <script type="module" src="/js/proyectos.js"></script>
 
 <?php
 require __DIR__ . '/../app/partials/footer.php';
+
 
