@@ -18,6 +18,7 @@ const botonBorrarProyecto = document.getElementById("botonBorrarProyecto");
 const barraLateral = document.getElementById('barraLateral');
 const botonCrearTarjeta = document.getElementById('botonCrearTarjeta');
 const botonInvitar = document.getElementById("botonInvitar");
+const botonAbandonarProyecto = document.getElementById("botonAbandonarProyecto");
 
 let proyectoActual = null;
 
@@ -36,6 +37,7 @@ function abrirProyecto(proyecto, esPropio, etiquetaEnlace) {
   botonBorrarProyecto.classList.toggle("d-none", !esPropio);
   botonCrearTarjeta.classList.toggle("d-none", !esPropio);
     botonInvitar.classList.toggle("d-none", !esPropio);
+      botonAbandonarProyecto.classList.toggle("d-none", esPropio);
   bootstrap.Offcanvas.getInstance(barraLateral)?.hide();
   cargarTarjetas(proyecto.id, esPropio);
   cargarMiembros(proyecto.id);
@@ -122,5 +124,20 @@ botonBorrarProyecto.addEventListener('click', async () => {
         alert(error.message);
     }
 });
+
+botonAbandonarProyecto.addEventListener('click', async () => {
+    const confirmado = confirm(`¿Abandonar "${proyectoActual.nombre}"? Dejarás de verlo hasta que te vuelvan a invitar.`);
+    if (!confirmado) {
+        return;
+    }
+
+    try {
+        await peticionAPI('/api/abandonar.php', 'DELETE', { proyecto: proyectoActual.id });
+        await cargarProyectos();
+    } catch (error) {
+        alert(error.message);
+    }
+});
+
 
 cargarProyectos();

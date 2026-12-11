@@ -68,6 +68,9 @@ require __DIR__ . '/../app/partials/header.php';
                                 aria-label="Borrar proyecto">
                                 <i class="bi bi-trash"></i>
                             </button>
+                            <button type="button" class="btn btn-outline-danger" id="botonAbandonarProyecto">
+                                <i class="bi bi-box-arrow-right me-1"></i>Abandonar
+                            </button>
                             <button type="button" class="btn btn-outline-secondary" id="botonInvitar"
                                 data-bs-toggle="modal" data-bs-target="#modalMiembros">
                                 <i class="bi bi-person-plus me-1"></i>Invitar
