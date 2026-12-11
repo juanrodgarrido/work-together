@@ -42,8 +42,9 @@ for (const cadaColumna of document.querySelectorAll(".tarjetas")) {
     forceFallback: true,
     delay: 150,
     delayOnTouchOnly: true,
-    filter: ".form-check",
+    filter: ".form-check-input",
     preventOnFilter: false,
+    fallbackTolerance: 5,
     onEnd: async (evento) => {
       if (evento.from === evento.to && evento.oldIndex === evento.newIndex) {
         return;
